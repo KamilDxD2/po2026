@@ -16,6 +16,14 @@ public class SkrzyniaBiegow extends Komponent {
         sprzeglo = new Sprzeglo();
     }
 
+    public Sprzeglo getSprzeglo() {
+        return sprzeglo;
+    }
+
+    public int getBieg() {
+        return aktualnyBieg;
+    }
+
     public void zwiekszBieg() throws Exception {
         sprawdzSprzegloWcisniete();
         if (aktualnyBieg < iloscBiegow) {

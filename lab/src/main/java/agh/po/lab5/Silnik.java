@@ -35,6 +35,10 @@ public class Silnik extends Komponent {
         obroty = Math.max(0, obroty - zmiana);
     }
 
+    public int getObroty() {
+        return obroty;
+    }
+
     private void sprawdzZmianeObrotow(int zmiana) {
         if (zmiana <= 0) {
             throw new IllegalArgumentException("Zmiana obrotow musi byc dodatnia.");

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.String?>
-<?import javafx.collections.FXCollections?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
@@ -18,21 +16,15 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml">
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="agh.po.symulatorgui.SamochodController">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12">
             <padding>
                 <Insets top="10" right="12" bottom="10" left="12"/>
             </padding>
             <Label text="Symulator samochodu"/>
-            <ComboBox fx:id="carComboBox" promptText="Wybierz samochód">
-                <items>
-                    <FXCollections fx:factory="observableArrayList">
-                        <String fx:value="Fiat 126p"/>
-                        <String fx:value="Syrena 105"/>
-                    </FXCollections>
-                </items>
-            </ComboBox>
+            <ComboBox fx:id="carComboBox" promptText="Wybierz samochód"/>
             <Button fx:id="addCarButton" text="Dodaj"/>
             <Button fx:id="removeCarButton" text="Usuń"/>
         </HBox>
@@ -65,8 +57,8 @@
                                                GridPane.columnIndex="1" GridPane.rowIndex="4"/>
                                 </GridPane>
                                 <HBox spacing="8">
-                                    <Button fx:id="startButton" text="Włącz"/>
-                                    <Button fx:id="stopButton" text="Wyłącz"/>
+                                    <Button fx:id="startButton" text="Włącz" onAction="#onStartButton"/>
+                                    <Button fx:id="stopButton" text="Wyłącz" onAction="#onStopButton"/>
                                 </HBox>
                             </VBox>
                         </content>
@@ -89,8 +81,8 @@
                                                GridPane.columnIndex="1" GridPane.rowIndex="3"/>
                                 </GridPane>
                                 <HBox spacing="8">
-                                    <Button fx:id="gearDownButton" text="Bieg w dół"/>
-                                    <Button fx:id="gearUpButton" text="Bieg w górę"/>
+                                    <Button fx:id="gearDownButton" text="Bieg w dół" onAction="#onGearDownButton"/>
+                                    <Button fx:id="gearUpButton" text="Bieg w górę" onAction="#onGearUpButton"/>
                                 </HBox>
                             </VBox>
                         </content>
@@ -113,8 +105,10 @@
                                                GridPane.columnIndex="1" GridPane.rowIndex="3"/>
                                 </GridPane>
                                 <HBox spacing="8">
-                                    <Button fx:id="increaseThrottleButton" text="Dodaj gazu"/>
-                                    <Button fx:id="decreaseThrottleButton" text="Ujmij gazu"/>
+                                    <Button fx:id="increaseThrottleButton" text="Dodaj gazu"
+                                            onAction="#onIncreaseThrottleButton"/>
+                                    <Button fx:id="decreaseThrottleButton" text="Ujmij gazu"
+                                            onAction="#onDecreaseThrottleButton"/>
                                 </HBox>
                             </VBox>
                         </content>
@@ -138,8 +132,8 @@
                                                GridPane.rowIndex="3"/>
                                 </GridPane>
                                 <HBox spacing="8">
-                                    <Button fx:id="pressClutchButton" text="Wciśnij"/>
-                                    <Button fx:id="releaseClutchButton" text="Zwolnij"/>
+                                    <Button fx:id="pressClutchButton" text="Wciśnij" onAction="#onPressClutchButton"/>
+                                    <Button fx:id="releaseClutchButton" text="Zwolnij" onAction="#onReleaseClutchButton"/>
                                 </HBox>
                             </VBox>
                         </content>
@@ -154,7 +148,8 @@
                 <Insets top="12" right="12" bottom="12" left="12"/>
             </padding>
             <Label text="Mapa"/>
-            <StackPane style="-fx-background-color: lightgreen; -fx-border-color: darkseagreen;"
+            <StackPane fx:id="mapPane"
+                       style="-fx-background-color: lightgreen; -fx-border-color: darkseagreen;"
                        VBox.vgrow="ALWAYS">
                 <ImageView fx:id="carImageView" fitWidth="60" fitHeight="42" preserveRatio="true">
                     <image>
