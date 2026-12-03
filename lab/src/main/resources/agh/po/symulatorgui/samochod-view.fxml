@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <padding>
+                <Insets top="10" right="12" bottom="10" left="12"/>
+            </padding>
+            <Label text="Symulator samochodu"/>
+            <ComboBox fx:id="carComboBox" promptText="Wybierz samochód">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Fiat 126p"/>
+                        <String fx:value="Syrena 105"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+            <Button fx:id="addCarButton" text="Dodaj"/>
+            <Button fx:id="removeCarButton" text="Usuń"/>
+        </HBox>
+    </top>
+    <left>
+        <ScrollPane fitToWidth="true" prefWidth="330">
+            <content>
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <TitledPane text="Samochód" expanded="true">
+                        <content>
+                            <VBox spacing="8">
+                                <GridPane hgap="8" vgap="6">
+                                    <Label text="Model" GridPane.rowIndex="0"/>
+                                    <TextField fx:id="modelTextField" text="Fiat 126p" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                    <Label text="Rejestracja" GridPane.rowIndex="1"/>
+                                    <TextField fx:id="registrationTextField" text="KR 2026" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    <Label text="Waga" GridPane.rowIndex="2"/>
+                                    <TextField fx:id="weightTextField" text="600 kg" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                    <Label text="Prędkość" GridPane.rowIndex="3"/>
+                                    <TextField fx:id="speedTextField" text="0 km/h" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                    <Label text="Stan" GridPane.rowIndex="4"/>
+                                    <TextField fx:id="carStatusTextField" text="Wyłączony" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                </GridPane>
+                                <HBox spacing="8">
+                                    <Button fx:id="startButton" text="Włącz"/>
+                                    <Button fx:id="stopButton" text="Wyłącz"/>
+                                </HBox>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+                    <TitledPane text="Skrzynia biegów" expanded="true">
+                        <content>
+                            <VBox spacing="8">
+                                <GridPane hgap="8" vgap="6">
+                                    <Label text="Nazwa" GridPane.rowIndex="0"/>
+                                    <TextField fx:id="gearboxNameTextField" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                    <Label text="Cena" GridPane.rowIndex="1"/>
+                                    <TextField fx:id="gearboxPriceTextField" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    <Label text="Waga" GridPane.rowIndex="2"/>
+                                    <TextField fx:id="gearboxWeightTextField" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                    <Label text="Bieg" GridPane.rowIndex="3"/>
+                                    <TextField fx:id="gearTextField" text="0" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                </GridPane>
+                                <HBox spacing="8">
+                                    <Button fx:id="gearDownButton" text="Bieg w dół"/>
+                                    <Button fx:id="gearUpButton" text="Bieg w górę"/>
+                                </HBox>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+                    <TitledPane text="Silnik" expanded="true">
+                        <content>
+                            <VBox spacing="8">
+                                <GridPane hgap="8" vgap="6">
+                                    <Label text="Nazwa" GridPane.rowIndex="0"/>
+                                    <TextField fx:id="engineNameTextField" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                    <Label text="Cena" GridPane.rowIndex="1"/>
+                                    <TextField fx:id="enginePriceTextField" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    <Label text="Waga" GridPane.rowIndex="2"/>
+                                    <TextField fx:id="engineWeightTextField" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                    <Label text="Obroty" GridPane.rowIndex="3"/>
+                                    <TextField fx:id="rpmTextField" text="0 obr./min" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                </GridPane>
+                                <HBox spacing="8">
+                                    <Button fx:id="increaseThrottleButton" text="Dodaj gazu"/>
+                                    <Button fx:id="decreaseThrottleButton" text="Ujmij gazu"/>
+                                </HBox>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+                    <TitledPane text="Sprzęgło" expanded="true">
+                        <content>
+                            <VBox spacing="8">
+                                <GridPane hgap="8" vgap="6">
+                                    <Label text="Nazwa" GridPane.rowIndex="0"/>
+                                    <TextField fx:id="clutchNameTextField" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                    <Label text="Cena" GridPane.rowIndex="1"/>
+                                    <TextField fx:id="clutchPriceTextField" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    <Label text="Waga" GridPane.rowIndex="2"/>
+                                    <TextField fx:id="clutchWeightTextField" editable="false"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                    <Label text="Stan" GridPane.rowIndex="3"/>
+                                    <TextField fx:id="clutchStatusTextField" text="Zwolnione"
+                                               editable="false" GridPane.columnIndex="1"
+                                               GridPane.rowIndex="3"/>
+                                </GridPane>
+                                <HBox spacing="8">
+                                    <Button fx:id="pressClutchButton" text="Wciśnij"/>
+                                    <Button fx:id="releaseClutchButton" text="Zwolnij"/>
+                                </HBox>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <Label text="Mapa"/>
+            <StackPane style="-fx-background-color: lightgreen; -fx-border-color: darkseagreen;"
+                       VBox.vgrow="ALWAYS">
+                <ImageView fx:id="carImageView" fitWidth="60" fitHeight="42" preserveRatio="true">
+                    <image>
+                        <Image url="@/images/car.png"/>
+                    </image>
+                </ImageView>
+            </StackPane>
+        </VBox>
+    </center>
+</BorderPane>
