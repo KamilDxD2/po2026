@@ -12,11 +12,24 @@ public class Player extends Creature {
     private boolean speedUp;
 
     public void move(Direction direction, Arena arena) {
+        move(direction, Direction.NONE, arena);
+    }
+
+    public void move(Direction direction, Direction fallback, Arena arena) {
         if (!isAlive() || direction == Direction.NONE) {
             return;
         }
         if (stepThisTick() == 0) {
             return;
+        }
+        if (!stepToward(direction, arena)) {
+            stepToward(fallback, arena);
+        }
+    }
+
+    private boolean stepToward(Direction direction, Arena arena) {
+        if (direction == Direction.NONE) {
+            return false;
         }
 
         boolean horizontal = direction.dx() != 0;
@@ -29,7 +42,7 @@ public class Player extends Creature {
             int alongCell = along / Board.CELL_SIZE;
             Cell here = horizontal ? new Cell(alongCell, lane) : new Cell(lane, alongCell);
             if (!arena.isPassable(here.next(direction), this)) {
-                return;
+                return false;
             }
         }
 
@@ -43,6 +56,7 @@ public class Player extends Creature {
                 moveBy(towardLane, 0);
             }
         }
+        return true;
     }
 
     public void respawnAt(Cell cell) {

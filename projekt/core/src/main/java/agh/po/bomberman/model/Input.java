@@ -28,6 +28,15 @@ public class Input {
         return direction;
     }
 
+    public Direction getFallbackDirection() {
+        for (Direction candidate : DIRECTIONS) {
+            if (candidate != direction && candidate != direction.opposite() && isHeld(bitOf(candidate))) {
+                return candidate;
+            }
+        }
+        return Direction.NONE;
+    }
+
     public boolean bombPressed() {
         return wentDown(BOMB);
     }

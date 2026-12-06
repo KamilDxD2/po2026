@@ -38,6 +38,6 @@ public class Stage implements Arena {
     }
 
     private void updatePlayer(Input input) {
-        player.move(input.getDirection(), this);
+        player.move(input.getDirection(), input.getFallbackDirection(), this);
     }
 }

@@ -84,6 +84,47 @@ class InputTest {
     }
 
     @Test
+    void olderPerpendicularKeyIsTheFallback() {
+        input.update(Input.RIGHT);
+        input.update(Input.RIGHT | Input.UP);
+
+        assertEquals(Direction.UP, input.getDirection());
+        assertEquals(Direction.RIGHT, input.getFallbackDirection());
+    }
+
+    @Test
+    void noFallbackForASingleKey() {
+        input.update(Input.LEFT);
+
+        assertEquals(Direction.NONE, input.getFallbackDirection());
+    }
+
+    @Test
+    void noFallbackWhenNothingIsHeld() {
+        input.update(0);
+
+        assertEquals(Direction.NONE, input.getFallbackDirection());
+    }
+
+    @Test
+    void oppositeKeyIsNeverTheFallback() {
+        input.update(Input.LEFT);
+        input.update(Input.LEFT | Input.RIGHT);
+
+        assertEquals(Direction.RIGHT, input.getDirection());
+        assertEquals(Direction.NONE, input.getFallbackDirection());
+    }
+
+    @Test
+    void fallbackDisappearsWhenItsKeyIsReleased() {
+        input.update(Input.RIGHT);
+        input.update(Input.RIGHT | Input.UP);
+        input.update(Input.UP);
+
+        assertEquals(Direction.NONE, input.getFallbackDirection());
+    }
+
+    @Test
     void bombKeysDoNotChangeTheDirection() {
         input.update(Input.LEFT);
         input.update(Input.LEFT | Input.BOMB | Input.DETONATE);

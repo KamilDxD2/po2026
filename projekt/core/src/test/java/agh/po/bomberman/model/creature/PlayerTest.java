@@ -184,6 +184,59 @@ class PlayerTest {
         assertEquals(51, player.getY());
     }
 
+    private void walk(Direction direction, Direction fallback, int ticks) {
+        for (int tick = 0; tick < ticks; tick++) {
+            player.move(direction, fallback, arena);
+        }
+    }
+
+    @Test
+    void mainDirectionWinsWhenItIsOpen() {
+        walk(Direction.UP, Direction.RIGHT, 4);
+
+        assertEquals(48, player.getX());
+        assertEquals(45, player.getY());
+    }
+
+    @Test
+    void fallbackIsUsedWhenTheMainDirectionIsBlocked() {
+        arena.wallAt(3, 2);
+        walk(Direction.UP, Direction.RIGHT, 4);
+
+        assertEquals(51, player.getX());
+        assertEquals(48, player.getY());
+    }
+
+    @Test
+    void fallbackDoesNotMakeThePlayerFaster() {
+        for (int col = 3; col <= 8; col++) {
+            arena.wallAt(col, 2);
+        }
+        walk(Direction.UP, Direction.RIGHT, 40);
+
+        assertEquals(48 + 30, player.getX());
+    }
+
+    @Test
+    void staysWhenBothDirectionsAreBlocked() {
+        arena.wallAt(3, 2);
+        arena.wallAt(4, 3);
+        walk(Direction.UP, Direction.RIGHT, 20);
+
+        assertEquals(48, player.getX());
+        assertEquals(48, player.getY());
+    }
+
+    @Test
+    void holdingTwoKeysTakesTheFirstOpening() {
+        arena.wallAt(3, 2);
+        arena.wallAt(4, 2);
+        walk(Direction.UP, Direction.RIGHT, 60);
+
+        assertEquals(80, player.getX());
+        assertTrue(player.getY() < 48);
+    }
+
     @Test
     void speedUpGivesOnePixelEveryTick() {
         player.grantSpeed();

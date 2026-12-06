@@ -112,6 +112,24 @@ class StageTest {
     }
 
     @Test
+    void holdingUpAndRightWalksAlongTheTopCorridor() {
+        hold(Input.RIGHT, 1);
+        hold(Input.RIGHT | Input.UP, 99);
+
+        assertEquals(16 + 75, player.getX());
+        assertEquals(16, player.getY());
+    }
+
+    @Test
+    void holdingDownAndRightTurnsRightAtTheNextJunction() {
+        hold(Input.DOWN, 22);
+        hold(Input.DOWN | Input.RIGHT, 40);
+
+        assertEquals(48, player.getY());
+        assertTrue(player.getX() > 16);
+    }
+
+    @Test
     void playerCellFollowsThePlayer() {
         hold(Input.RIGHT, 12);
 
