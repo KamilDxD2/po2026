@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { loadBridge } from './bridge/gameBridge.ts';
 import { parseState } from './bridge/state.ts';
+import { createGameLoop, type GameLoop } from './game/GameLoop.ts';
+import { createKeyboard, type Keyboard } from './game/keyboard.ts';
 import { drawBoard, SCALE } from './render/drawBoard.ts';
 import { drawPlayer } from './render/drawPlayer.ts';
 
@@ -10,6 +12,8 @@ function App() {
 
   useEffect(() => {
     let active = true;
+    let keyboard: Keyboard | null = null;
+    let loop: GameLoop | null = null;
 
     loadBridge()
       .then((bridge) => {
@@ -18,19 +22,29 @@ function App() {
           return;
         }
         bridge.startNewGame();
-        const state = parseState(bridge.getState());
-        if (state === null) {
+        const firstState = parseState(bridge.getState());
+        if (firstState === null) {
           return;
         }
-        canvas.width = state.width * state.cellSize * SCALE;
-        canvas.height = state.height * state.cellSize * SCALE;
+        canvas.width = firstState.width * firstState.cellSize * SCALE;
+        canvas.height = firstState.height * firstState.cellSize * SCALE;
         const ctx = canvas.getContext('2d');
         if (ctx === null) {
           setError('Canvas 2D is not available');
           return;
         }
-        drawBoard(ctx, state);
-        drawPlayer(ctx, state);
+
+        const draw = () => {
+          const state = parseState(bridge.getState());
+          if (state === null) {
+            return;
+          }
+          drawBoard(ctx, state);
+          drawPlayer(ctx, state);
+        };
+
+        keyboard = createKeyboard();
+        loop = createGameLoop(bridge, keyboard, draw);
       })
       .catch((err: unknown) => {
         console.error('WASM Load Error:', err);
@@ -41,6 +55,8 @@ function App() {
 
     return () => {
       active = false;
+      loop?.stop();
+      keyboard?.dispose();
     };
   }, []);
 
