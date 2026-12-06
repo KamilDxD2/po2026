@@ -73,10 +73,13 @@ end note
 ' 1. Movement (only while a direction is held)
 ' ==========================================
 opt player alive and a direction key is held
-    stage -> player : move(input.getDirection(), this)
+    stage -> player : move(input.getDirection(),\ninput.getFallbackDirection(), this)
     note right of stage
       If two directions are held,
-      the newer one wins.
+      the newer one wins; the older
+      one, at a right angle to it, is
+      the fallback. Opposite keys
+      give no fallback.
     end note
 
     player -> player : step = pixels for this tick
@@ -121,7 +124,17 @@ opt player alive and a direction key is held
           instead of catching on a block's corner.
         end note
     else not passable
-        player -> player : move only up to the edge of the current cell
+        player -> player : stay at the edge of the current cell
+        opt a fallback direction is held
+            player -> player : try the fallback with the same\nchecks and the same step
+            note right of player
+              Holding two keys takes the next turn:
+              walk along the corridor with the older
+              key until the newer one is open. The
+              step is taken once per tick, so the
+              fallback never makes him faster.
+            end note
+        end
     end
     player --> stage
 end

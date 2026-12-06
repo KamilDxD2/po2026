@@ -227,6 +227,7 @@ package "agh.po.bomberman.model" #D8F0D8 {
         --
         + update(mask : int) : void
         + getDirection() : Direction
+        + getFallbackDirection() : Direction
         + bombPressed() : boolean
         + detonatePressed() : boolean
     }
@@ -362,10 +363,13 @@ package "agh.po.bomberman.model" #D8F0D8 {
             {static} + MAX_BOMBS : int = 10
             {static} + MAX_FIRE_RANGE : int = 5
             {static} + INVINCIBLE_TICKS : int = 2040
+            {static} - NORMAL_SPEED : double = 0.75
+            {static} - FAST_SPEED : double = 1.0
             --
             + Player()
             {static} + readFrom(in : DataInputStream) : Player
             + move(direction : Direction, arena : Arena) : void
+            + move(direction : Direction, fallback : Direction, arena : Arena) : void
             + tick() : void
             + respawnAt(cell : Cell) : void
             + getBombCapacity() : int
@@ -386,6 +390,7 @@ package "agh.po.bomberman.model" #D8F0D8 {
             + loseTemporaryPowerUps() : void
             # speed() : double
             + writeTo(out : DataOutputStream) : void
+            - stepToward(direction : Direction, arena : Arena) : boolean
         }
 
         class Enemy {
@@ -445,6 +450,9 @@ package "agh.po.bomberman.model" #D8F0D8 {
             - y : int
             - size : int
             + Hitbox(x : int, y : int, size : int)
+            + x() : int
+            + y() : int
+            + size() : int
             + overlaps(other : Hitbox) : boolean
         }
     }
