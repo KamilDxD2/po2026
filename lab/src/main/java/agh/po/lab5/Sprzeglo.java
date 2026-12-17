@@ -11,6 +11,10 @@ public class Sprzeglo extends Komponent {
         super(producent, model);
     }
 
+    public Sprzeglo(String producent, String model, double cena, int waga) {
+        super(producent, model, cena, waga);
+    }
+
     public void wcisnij() {
         stanSprzegla = true;
     }

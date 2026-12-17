@@ -11,9 +11,13 @@ public class SkrzyniaBiegow extends Komponent {
     }
 
     public SkrzyniaBiegow(String producent, String model, int iloscBiegow) {
-        super(producent, model);
+        this(producent, model, 0, 0, iloscBiegow, new Sprzeglo());
+    }
+
+    public SkrzyniaBiegow(String producent, String model, double cena, int waga, int iloscBiegow, Sprzeglo sprzeglo) {
+        super(producent, model, cena, waga);
         this.iloscBiegow = iloscBiegow;
-        sprzeglo = new Sprzeglo();
+        this.sprzeglo = sprzeglo;
     }
 
     public Sprzeglo getSprzeglo() {

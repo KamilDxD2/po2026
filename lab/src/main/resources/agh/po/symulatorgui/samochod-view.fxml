@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx"
@@ -25,14 +25,14 @@
             </padding>
             <Label text="Symulator samochodu"/>
             <ComboBox fx:id="carComboBox" promptText="Wybierz samochód"/>
-            <Button fx:id="addCarButton" text="Dodaj"/>
-            <Button fx:id="removeCarButton" text="Usuń"/>
+            <Button fx:id="addCarButton" text="Dodaj" onAction="#onAddCarButton"/>
+            <Button fx:id="removeCarButton" text="Usuń" onAction="#onRemoveCarButton"/>
         </HBox>
     </top>
     <left>
         <ScrollPane fitToWidth="true" prefWidth="330">
             <content>
-                <VBox spacing="8">
+                <VBox fx:id="controlsPane" spacing="8">
                     <padding>
                         <Insets top="10" right="10" bottom="10" left="10"/>
                     </padding>
@@ -148,15 +148,15 @@
                 <Insets top="12" right="12" bottom="12" left="12"/>
             </padding>
             <Label text="Mapa"/>
-            <StackPane fx:id="mapPane"
-                       style="-fx-background-color: lightgreen; -fx-border-color: darkseagreen;"
-                       VBox.vgrow="ALWAYS">
+            <Pane fx:id="mapPane"
+                  style="-fx-background-color: lightgreen; -fx-border-color: darkseagreen;"
+                  VBox.vgrow="ALWAYS">
                 <ImageView fx:id="carImageView" fitWidth="60" fitHeight="42" preserveRatio="true">
                     <image>
                         <Image url="@/images/car.png"/>
                     </image>
                 </ImageView>
-            </StackPane>
+            </Pane>
         </VBox>
     </center>
 </BorderPane>

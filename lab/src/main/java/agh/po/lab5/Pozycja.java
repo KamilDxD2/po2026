@@ -1,6 +1,7 @@
 package agh.po.lab5;
 
 public class Pozycja {
+    private static final double TOLERANCJA = 1e-6;
     private double x;
     private double y;
 
@@ -23,6 +24,10 @@ public class Pozycja {
 
     public String getPozycja() {
         return "(" + x + ", " + y + ")";
+    }
+
+    public boolean rowna(Pozycja inna) {
+        return Math.abs(x - inna.x) < TOLERANCJA && Math.abs(y - inna.y) < TOLERANCJA;
     }
 
     public void aktualizujPozycje(double deltaX, double deltaY) {

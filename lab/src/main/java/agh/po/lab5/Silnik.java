@@ -10,7 +10,11 @@ public class Silnik extends Komponent {
     }
 
     public Silnik(String producent, String model, int maxObroty) {
-        super(producent, model);
+        this(producent, model, 0, 0, maxObroty);
+    }
+
+    public Silnik(String producent, String model, double cena, int waga, int maxObroty) {
+        super(producent, model, cena, waga);
         if (maxObroty < 0) {
             throw new IllegalArgumentException("Maksymalne obroty nie moga byc ujemne.");
         }
